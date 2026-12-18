@@ -101,6 +101,8 @@ Molly also adds some security improvements over the standard Signal app: encrypt
 
 ## 3.2 — White Noise
 
+> **December 2026:** White Noise has changed since this section was written, and Scott hasn't reviewed the new versions yet. For now, he recommends **Signal** as your main private channel.
+
 ### Why White Noise
 
 White Noise uses the Nostr network and MLS (Messaging Layer Security) — an IETF standard for encrypted group messaging (RFC 9420), also being adopted for RCS texting — but without a central server. There is no White Noise company that can be subpoenaed, shut down, or hacked to expose your messages.
