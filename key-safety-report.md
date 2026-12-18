@@ -5,10 +5,10 @@
 
 ---
 
-> **Update, October 2026.** This report was written in March 2026, and the story below is kept as it happened. Since then:
+> **Update, October 2026, revised December 2026.** This report was written in March 2026, and the story below is kept as it happened. Since then:
 >
 > - **The signing daemon was built.** The "unfinished business" described below is done: Jorgenclaw signs Nostr posts through a small signing service on the host that holds the key in kernel memory, and it now signs for three Nostr identities. No private key file sits on disk, and the agent never sees a key.
-> - **Scott's chat setup changed.** His main chat with Jorgenclaw is now Element (Matrix), running a local open model, so those conversations stay in the house. A secondary group in Molly runs on Claude for heavier work.
+> - **Scott's chat setup changed.** His main chat with Jorgenclaw is Signal, running a local open model through llama.cpp, so no AI company sees those conversations. (For a few months in late 2026 it was Element, on his own Matrix server. He moved back because those chats weren't end-to-end encrypted.) A secondary group in Molly runs on Claude for heavier work.
 > - **Jorgenclaw moved computers** (from the Surface to a new always-on machine), and the nsec backup lives in Proton Pass.
 >
 > The lessons — keys belong in the kernel, agents belong in containers, and watch what ends up in logs — still hold.
@@ -864,6 +864,8 @@ nano /media/jorgenclaw/719D-17EC/key.txt
 ---
 
 ### The Endgame: Full Privacy Through Local AI
+
+> **December 2026:** this was the plan in March. Today Signal, not White Noise, is Scott's main channel, and the local model runs through llama.cpp on the same computer as Jorgenclaw. Part 7.7 describes the current setup.
 
 So what does real end-to-end privacy look like? We think it looks like this:
 

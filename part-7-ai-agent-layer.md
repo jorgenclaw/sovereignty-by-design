@@ -145,11 +145,63 @@ NanoClaw is the agent — the memory, the scheduling, the messaging. The *thinki
 | *Claude* (default) | A Claude subscription, from about $20/month | Anthropic | The most capable starting point; NanoClaw is built around it |
 | *ChatGPT* | A ChatGPT subscription (installed with `/add-codex`) | OpenAI | People who already pay for ChatGPT |
 | *Venice* | Pay per use through its API (its $18/month Pro plan includes only a small API allowance) | Venice, which says it doesn't store conversations | More private cloud processing without new hardware |
-| *Local model via [Ollama](https://ollama.com)* | No monthly fee, but needs a graphics card with plenty of memory (24GB+ for a capable model) | No one — it runs on your computer | Full privacy |
+| *Local model via [llama.cpp](https://github.com/ggml-org/llama.cpp)* (or [Ollama](https://ollama.com)) | No monthly fee, but needs a graphics card with plenty of memory (24GB+ for a capable model) | No one — it runs on your computer | Full privacy |
 
 NanoClaw runs most cost-efficiently on a flat monthly subscription rather than paying per request. A sensible path for a family that wants privacy without new hardware: keep a Claude plan for everyday work, add Venice for conversations you'd rather keep private, and switch between them.
 
-**Switching is a plain-English request.** Open Claude Code (or OpenCode) in your NanoClaw folder and say, for example, *"switch my agent to Venice"* — then *"switch back to Claude"* when you want. Behind the scenes, Venice runs through NanoClaw's OpenCode provider (`/add-opencode`) and local models through `/add-ollama-provider`; Claude Code handles the details.
+**Switching is a plain-English request.** Open Claude Code (or OpenCode) in your NanoClaw folder and say, for example, *"switch my agent to Venice"* — then *"switch back to Claude"* when you want. Behind the scenes, Venice and llama.cpp run through NanoClaw's OpenCode provider (`/add-opencode`), and Ollama runs through `/add-ollama-provider`. Claude Code handles the details.
+
+### Running the Model at Home
+
+**Start with llama.cpp.** It's the free, open-source program that many local AI tools are built on. It needs no account, it runs model files you download and keep, and NanoClaw's installer can connect to it. If you get stuck, use Ollama instead (below). It's simpler to install, and a working agent matters more than which program runs the model.
+
+*These steps are for Linux, with a graphics card that has 24GB or more of memory.*
+
+1. Install llama.cpp. This runs a script from the project's official site, so check the address:
+
+```bash
+curl -LsSf https://llama.app/install.sh | sh
+```
+
+2. Run `bash nanoclaw.sh` (Part 2b). When it asks which agent runtime to use, choose **OpenCode**. When it asks for the model backend, choose **Local or self-hosted**, then pause there. Docker is now installed, and the next step needs it.
+3. Find the private address your agent will use to reach your computer:
+
+```bash
+ip -4 addr show docker0
+```
+
+*Success looks like:* a line with an address, usually `172.17.0.1`. If yours is different, use it in the next two steps.
+
+4. In a **second terminal**, start the model. The first run downloads about 20GB:
+
+```bash
+llama serve -hf ggml-org/Qwen3.8-27B-GGUF --host 172.17.0.1 --port 8081 -c 65536
+```
+
+> Don't use `0.0.0.0` as the host. That opens your model to everyone on your network.
+
+5. Back in the installer, enter `http://172.17.0.1:8081/v1`. Answer that it works without an API key, then choose the model it finds.
+6. When setup finishes, open the `.env` file in your NanoClaw folder and add these two lines. They tell your agent how much the model can hold at once. Without them, long conversations eventually fail:
+
+```
+OPENCODE_MODEL_CONTEXT_LIMIT=65536
+OPENCODE_MODEL_OUTPUT_LIMIT=8192
+```
+
+7. Restart NanoClaw with `bash setup/lib/restart.sh`, then send your agent two messages.
+
+*Success looks like:* your agent answers both, and the terminal running the model shows activity each time.
+
+**Make it last.** The model stops when you close its terminal. Ask your coding agent: *"Make my llama.cpp server start when my computer starts, and restart if it crashes."*
+
+| Problem | What it means | What to do |
+|---------|--------------|------------|
+| The installer can't list models | The model isn't running yet, or the address is wrong | Wait for the download to finish, then check the address from step 3 |
+| "Out of memory" when the model starts | The model and its working space don't fit on your card | Change `65536` to `32768` in step 4 **and** step 6 |
+| Replies are very slow | Part of the model is running on the processor instead of the graphics card | Use a smaller model |
+| Still stuck | | Switch to Ollama, below |
+
+**The fallback: Ollama.** Set up NanoClaw with a Claude or ChatGPT plan first, so you know everything else works. Then install Ollama from [ollama.com](https://ollama.com), download a model, open Claude Code in your NanoClaw folder, and run `/add-ollama-provider`.
 
 ## 7.4 — What You Can Ask Your Agent
 
@@ -267,10 +319,14 @@ Everything above is what NanoClaw does out of the box. This half is different: i
 
 Scott talks to his agents in two places:
 
-- **Main chat: Element (Matrix), running a local open model.** Day-to-day conversations go to Jorgenclaw over Matrix, and the AI model runs on Scott's own computer through Ollama — so these conversations never leave the house.
+- **Main chat: Signal, running a local open model.** Day-to-day conversations go to Jorgenclaw over Signal, end-to-end encrypted. The AI model runs on Scott's own computer through llama.cpp, so no AI company sees these conversations.
 - **Secondary chat: a group in Molly, running on Claude.** A separate agent group (its own workspace) for work where a frontier cloud model helps. Even as a separate workspace, it comes to know what you're about if you use it often enough.
 
 Molly also keeps business and personal apart: Scott uses Molly for business Signal conversations and the regular Signal app for personal ones — both end-to-end encrypted.
+
+**What changed in December 2026:** Scott's main chat used to be Element (Matrix), on a server he ran himself. He moved it back to Signal because those chats weren't end-to-end encrypted, and they passed through Cloudflare on the way to his phone. Running your own server doesn't make a chat private by itself.
+
+**From his phone,** Scott also opens the AI sessions running on his home computer, using Tailscale and the Herdr app. [Part 7C](part-7c-phone-access.md) shows you how. He's now turning the family computer into a second, smaller machine for running local models, which he'll direct from the same app.
 
 **To copy it:** run two agent groups — one on a local model for private, everyday use, and one on a cloud model for heavier work — and give each its own chat.
 
@@ -279,6 +335,8 @@ Molly also keeps business and personal apart: Scott uses Molly for business Sign
 ### What White Noise Adds
 
 > *White Noise isn't one of NanoClaw's standard channels — Scott added it to his own setup. Treat this section as an example of what's possible.*
+>
+> *December 2026: White Noise has changed since Scott built this, and he hasn't reviewed the new versions yet. Signal is his main channel and the one he recommends.*
 
 White Noise uses the Nostr network and MLS (Messaging Layer Security) — an IETF standard for encrypted group messaging (RFC 9420) — but without a central server. There is no White Noise company that can be subpoenaed, shut down, or hacked to expose your messages.
 
@@ -306,7 +364,7 @@ White Noise is best for:
 | Adoption in your contacts | Higher | Lower (growing) |
 | Censorship resistance | Moderate | High (no central authority) |
 
-Most people start with Signal. White Noise is the right choice when you want stronger privacy guarantees or are already in the Nostr ecosystem.
+Start with Signal. White Noise is worth a look if you don't want a phone number attached, or if you already use Nostr.
 
 ---
 

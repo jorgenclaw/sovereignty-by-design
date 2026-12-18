@@ -53,7 +53,7 @@ bash nanoclaw.sh
 1. Installs Node.js and pnpm if they're missing.
 2. Checks for Docker and installs it if needed (you may need to log out and back in once).
 3. Builds the agent's container — the sandbox your agent lives in. Takes a few minutes.
-4. Signs in to your AI account. For Claude, a browser opens and you sign in to your own account; the resulting credential is stored in a local vault (OneCLI). Your agent never sees the raw key.
+4. Signs in to your AI account. For Claude, a browser opens and you sign in to your own account; the resulting credential is stored in a local vault (OneCLI). Your agent never sees the raw key. *(Have a strong graphics card and want the AI to run at home instead? See "Running the Model at Home" in Part 7.3 before you start.)*
 5. Connects your first messaging app and asks you to name your agent.
 
 If a step fails, the installer calls Claude Code to diagnose the problem and pick up where it left off. Logs are in `logs/setup.log`.
@@ -129,7 +129,7 @@ From this point forward, your agent is your co-pilot. Use it.
 - Hold your raw API keys — credentials stay in a local vault and are added to requests for it
 - Read your other conversations — only messages sent to it
 
-**Important:** With a cloud AI service, your conversations with the agent go to that company (Anthropic for Claude, OpenAI for ChatGPT) to generate responses — along with anything the agent reads in order to answer you. This is the same trade-off as using Claude.ai or ChatGPT directly. What's different is that your *infrastructure* — the agent's memory, your files, your identity — stays on your hardware. For more private processing, NanoClaw can switch to a privacy-focused service like Venice, or to a model running on your own computer through Ollama. Part 7 covers this. For now: it's a meaningful level of sovereignty, but not fully private AI yet.
+**Important:** With a cloud AI service, your conversations with the agent go to that company (Anthropic for Claude, OpenAI for ChatGPT) to generate responses — along with anything the agent reads in order to answer you. This is the same trade-off as using Claude.ai or ChatGPT directly. What's different is that your *infrastructure* — the agent's memory, your files, your identity — stays on your hardware. For more private processing, NanoClaw can switch to a privacy-focused service like Venice, or to a model running on your own computer through llama.cpp or Ollama. Part 7.3 covers this. For now: it's a meaningful level of sovereignty, but not fully private AI yet.
 
 ---
 

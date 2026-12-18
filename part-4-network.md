@@ -145,6 +145,12 @@ Both Proton VPN and Mullvad support router-level configuration — meaning every
 
 Requires a router that supports WireGuard or OpenVPN — pfSense (see 4.3), OPNsense, or most newer Asus routers handle this.
 
+### Using Your Home Internet While You're Out
+
+If you set up Tailscale in [Part 7C](part-7c-phone-access.md), your phone can send all of its internet traffic through your home computer. Tailscale calls this an *exit node*. On coffee-shop Wi-Fi, the shop sees only an encrypted connection.
+
+If your router runs a VPN, your phone gets the router's VPN too. This matters because Android runs only one VPN app at a time, so you can't use Tailscale and the Proton VPN app together.
+
 ### Troubleshooting
 
 | Problem | What it means | What to do |
