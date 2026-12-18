@@ -75,11 +75,12 @@ That's enough for week one. The Proton suite handles steps 1–3 under one accou
   - 7.0 — Do You Need a Paid Proton Account?
   - 7.1 — What NanoClaw Is
   - 7.2 — Setup: Signal + Molly + NanoClaw
-  - 7.3 — Choosing the AI Behind Your Agent *(Claude · ChatGPT · Venice · local via Ollama)*
+  - 7.3 — Choosing the AI Behind Your Agent *(Claude · ChatGPT · Venice · local via llama.cpp or Ollama)*
   - 7.4 — What You Can Ask Your Agent
   - 7.5 — Sovereignty-Native Calendar (Radicale)
   - 7.6 — Which Track Are You?
   - *7B — How Jorgenclaw Does It (copy what you like):* 7.7 Scott's Chat Setup · 7.8 White Noise · 7.9 Nostr Identity & Signing Keys · 7.10 Personality (soul.md) · 7.11 Emoji Feedback
+- [Part 7C: Reach Your Agent From Your Phone](part-7c-phone-access.md) *(Tailscale · Herdr)*
 
 ### Appendices
 - [Appendix A — Threat Modeling Worksheet](#appendix-a) *(below)*
@@ -162,11 +163,17 @@ The minimum you can do in a few hours that will meaningfully improve your privac
 
 *E2E Encryption (End-to-End Encryption):* Messages are encrypted on the sender's device and only decryptable by the recipient. The service provider cannot read them.
 
+*Exit Node:* In Tailscale, a computer that passes along another device's internet traffic. It lets your phone use your home internet while you're out.
+
 *GrapheneOS:* A privacy-focused version of Android for Pixel phones. Removes Google's data collection while keeping full Android functionality.
+
+*Herdr:* An app that keeps AI sessions running on your computer and lets you open them from your phone.
 
 *KYC (Know Your Customer):* Identity verification requirements (name, address, government ID) imposed by financial services and exchanges.
 
 *Lightning Network:* A payment layer built on Bitcoin enabling instant, near-free transactions.
+
+*llama.cpp:* A free, open-source program that runs AI models on your own computer.
 
 *Metadata:* Data about your data. Who you communicated with, when, and how often — not the content, but the pattern.
 
@@ -187,6 +194,10 @@ The minimum you can do in a few hours that will meaningfully improve your privac
 *Self-Custody:* Holding your own Bitcoin keys rather than trusting an exchange. The foundation of Bitcoin sovereignty.
 
 *SIM Swapping:* An attack where someone convinces your carrier to transfer your phone number to a SIM they control, enabling account takeovers on anything that uses SMS for 2FA.
+
+*SSH (Secure Shell):* The standard, encrypted way to log in to another computer.
+
+*Tailscale:* A service that creates a private, encrypted network between your own devices, without opening ports on your router.
 
 *Tor:* A network that routes traffic through multiple encrypted relays, hiding the origin of requests. Used by journalists, activists, and privacy tools.
 
