@@ -51,7 +51,18 @@ GrapheneOS only runs on Pixel phones today. This is by design — Pixel is curre
 • grapheneos.org — shows which models are currently supported
 • endoflife.date/pixel — shows how long each model will receive security updates
 
-We recommend a *Pixel 9 or newer* (9, 10, 10a or 11 series). A Pixel 8 still works, but its update window ends sooner.
+We recommend a *Pixel 7, 8, 9 or 10 series* phone. Newer ones get security updates for longer:
+
+| Phone | Updates until at least |
+|-------|------------------------|
+| Pixel 7, 7 Pro / 7a | October 2027 / May 2028 |
+| Pixel 8, 8 Pro / 8a | October 2030 / May 2031 |
+| Pixel 9 series / 9a | August 2031 / April 2032 |
+| Pixel 10 series / 10a | August 2032 / March 2033 |
+
+A Pixel 7 is a good choice if you already own one. If you're buying, get an 8 or newer: those are the phones GrapheneOS itself recommends buying, and they add a hardware security feature (memory tagging) that the 7 doesn't have.
+
+*Not the Pixel 11 yet.* As of December 2026, GrapheneOS lists its support for the 11 series as experimental. Check [their device list](https://grapheneos.org/faq#recommended-devices) before you buy.
 
 *How to buy:*
 Pay cash at a physical electronics store (Best Buy, Walmart, etc.). Cash is more private than a credit card, which links your identity to the device's serial numbers.
